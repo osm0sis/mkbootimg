@@ -28,7 +28,7 @@
 
 static void *load_file(const char *fn, unsigned *_sz)
 {
-    int fd = open(fn, O_RDONLY);
+    int fd = open(fn, O_RDONLY | O_BINARY);
     if(fd < 0) return 0;
 
     int sz = lseek(fd, 0, SEEK_END);
